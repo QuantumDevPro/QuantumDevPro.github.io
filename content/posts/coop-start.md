@@ -1,5 +1,5 @@
 ---
-title: "بداية رحلة الكوب | COOP"
+title: "بداية رحلة التدريب | COOP"
 date: 2026-12-22
 draft: false
 tags: ["COOP", "Journey"]
