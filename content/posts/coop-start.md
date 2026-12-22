@@ -2,6 +2,7 @@
 title: "بداية رحلة التدريب | COOP"
 date: 2026-12-22
 draft: false
+ShowToc: false
 tags: ["COOP", "Journey"]
 description: "كيف بدأت التجهيز للتدريب التعاوني، وايش سويته لدفعتي لحد الحين."
 ---
