@@ -27,5 +27,40 @@
       {{ index $parts 1 | markdownify }}
     {{ end }}
   </div>
+
+  {{- /* Navigation between levels (hidden levels are skipped) */}}
+  {{- if eq .Parent.RelPermalink ("/levels/" | relURL) }}
+  {{- $levels := .Parent.Sections.ByWeight }}
+  {{- $prev := false }}
+  {{- $next := false }}
+  {{- $found := false }}
+  {{- range $levels }}
+    {{- if eq .RelPermalink $.RelPermalink }}
+      {{- $found = true }}
+    {{- else if not $found }}
+      {{- $prev = . }}
+    {{- else if not $next }}
+      {{- $next = . }}
+    {{- end }}
+  {{- end }}
+  {{- if or $prev $next }}
+  <footer class="post-footer">
+    <nav class="paginav" aria-label="التنقل بين المستويات">
+      {{- with $prev }}
+      <a class="prev" href="{{ .Permalink }}">
+        <span class="title">« المستوى السابق</span>
+        <span>{{ .Title }}</span>
+      </a>
+      {{- end }}
+      {{- with $next }}
+      <a class="next" href="{{ .Permalink }}">
+        <span class="title">المستوى التالي »</span>
+        <span>{{ .Title }}</span>
+      </a>
+      {{- end }}
+    </nav>
+  </footer>
+  {{- end }}
+  {{- end }}
 </div>
 {{- end }}
